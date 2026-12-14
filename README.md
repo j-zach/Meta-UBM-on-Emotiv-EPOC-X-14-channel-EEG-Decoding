@@ -46,4 +46,8 @@ Open the notebook in this repo in Google Colab and run all cells.
 
 ## Credit
 
-Adapted from Meta FAIR's `eeg_meg_decoding` tutorial (facebookresearch/universal-brain). Data: MNE sample dataset.
+Adapted from Meta FAIR's [`eeg_meg_decoding` tutorial](https://github.com/facebookresearch/universal-brain/blob/main/tutorials/eeg_meg_decoding.ipynb) in [facebookresearch/universal-brain](https://github.com/facebookresearch/universal-brain) (Banville et al., 2026). Data: [MNE sample dataset](https://mne.tools/stable/documentation/datasets.html#sample).
+
+## Licence
+
+Code adapted from universal-brain is Copyright (c) Meta Platforms, Inc. and affiliates, used under the [MIT licence](https://github.com/facebookresearch/universal-brain/blob/main/LICENSE). The UBM weights are licensed [CC BY-NC 4.0](https://huggingface.co/facebook/universal-brain-tiny) (non-commercial use only).
