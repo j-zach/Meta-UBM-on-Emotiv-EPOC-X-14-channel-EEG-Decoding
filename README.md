@@ -2,6 +2,10 @@
 
 Does Meta's Universal Brain Model (UBM Tiny) still improve EEG decoding when only a consumer headset's 14 channels are available?
 
+## Key finding
+
+The UBM gain survives on 14 channels for **visual** (checkerboard left/right) decoding: +12.5 points, close to the +13.9 seen with all 60 channels. It **disappears** for auditory (tone left/right) decoding and mostly disappears for the 4-stimulus task.
+
 ## Setup
 
 **Data:** MNE sample dataset (60-channel EEG).
@@ -16,12 +20,19 @@ Does Meta's Universal Brain Model (UBM Tiny) still improve EEG decoding when onl
 
 ## Results
 
-| Channels | Features | Accuracy (5-fold CV, mean ± SD) |
-|---|---|---|
-| 14 (EPOC X layout) | Raw | TBD |
-| 14 (EPOC X layout) | UBM tokens | TBD |
-| 60 (full) | Raw | TBD |
-| 60 (full) | UBM tokens | TBD |
+Accuracy (%), mean over 5 CV folds. Gain = UBM minus raw signal, in percentage points.
+
+| Task | Chance | 60-ch signal | 60-ch UBM | 60-ch gain | EPOC X signal | EPOC X UBM | EPOC X gain |
+|---|---|---|---|---|---|---|---|
+| 4 stimuli | 25 | 68 | 77 | +8.7 | 64 | 66 | +2.4 |
+| Tone: left / right | 50 | 56 | 67 | +11.0 | 59 | 57 | -2.1 |
+| Checkerboard: left / right | 50 | 77 | 91 | +13.9 | 76 | 88 | +12.5 |
+
+## Interpretation
+
+With all 60 channels, UBM tokens beat the raw signal on every task. On the EPOC X layout, the gain holds only for the visual task. This is consistent with the headset's channel coverage: it keeps occipital and parietal electrodes (O1, O2, P7, P8), but has little central coverage, which matters for auditory responses. Both tone conditions on the EPOC X layout are also close to chance, with wide fold-to-fold spread, so the -2.1 should be read as "no gain" rather than a real loss.
+
+These are single-run results with 5 folds and no significance testing, so treat them as a pilot.
 
 ## Limitations
 
