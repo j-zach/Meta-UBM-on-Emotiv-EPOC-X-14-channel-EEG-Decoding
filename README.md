@@ -28,6 +28,8 @@ Accuracy (%), mean over 5 CV folds. Gain = UBM minus raw signal, in percentage p
 | Tone: left / right | 50 | 56 | 67 | +11.0 | 59 | 57 | -2.1 |
 | Checkerboard: left / right | 50 | 77 | 91 | +13.9 | 76 | 88 | +12.5 |
 
+Results recorded 2026-12-14 on Google Colab, Python 3.13.18, universal-brain 0.1.1, mne 1.13.2, torch 2.14.1+cpu, scikit-learn 1.6.1, numpy 2.4.6. UBM weights download from the Hugging Face Hub and aren't version-pinned, so numbers may shift slightly in later runs.
+
 ## Interpretation
 
 With all 60 channels, UBM tokens beat the raw signal on every task. On the EPOC X layout, the gain holds only for the visual task. This is consistent with the headset's channel coverage: it keeps occipital and parietal electrodes (O1, O2, P7, P8), but has little central coverage, which matters for auditory responses. Both tone conditions on the EPOC X layout are also close to chance, with wide fold-to-fold spread, so the -2.1 should be read as "no gain" rather than a real loss.
@@ -41,3 +43,7 @@ This simulates the EPOC X **channel layout only**. It does not model the headset
 ## Run it
 
 Open the notebook in this repo in Google Colab and run all cells.
+
+## Credit
+
+Adapted from Meta FAIR's `eeg_meg_decoding` tutorial (facebookresearch/universal-brain). Data: MNE sample dataset.
